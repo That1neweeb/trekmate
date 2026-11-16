@@ -2,8 +2,8 @@
 <project version="4">
   <component name="ProjectModuleManager">
     <modules>
-      <module fileurl="file://$PROJECT_DIR$/../trekmate/tremate.iml" filepath="$PROJECT_DIR$/../trekmate/tremate.iml" />
-      <module fileurl="file://$PROJECT_DIR$/../trekmate/android/tremate_android.iml" filepath="$PROJECT_DIR$/../trekmate/android/tremate_android.iml" />
+      <module fileurl="file://$PROJECT_DIR$/../trekmate/trekmate.iml" filepath="$PROJECT_DIR$/../trekmate/trekmate.iml" />
+      <module fileurl="file://$PROJECT_DIR$/../trekmate/android/trekmate_android.iml" filepath="$PROJECT_DIR$/../trekmate/android/trekmate_android.iml" />
     </modules>
   </component>
 </project>
