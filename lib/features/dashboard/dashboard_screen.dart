@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:trekmate/bottom_navbar.dart';
 
 class Dashboard extends StatefulWidget {
   const new({super.key});
@@ -13,6 +14,7 @@ class _DashboardState extends State<Dashboard> {
       appBar: AppBar(
         title: Text("TrekMate"),
       ),
+      bottomNavigationBar: BottomNavbar(),
     );
   }
 }
