@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:trekmate/features/auth/register_screen_view.dart';
+import 'package:trekmate/splash_screen.dart';
 
 class MyApp extends StatelessWidget {
   const new({super.key});
@@ -8,7 +8,7 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      home: RegisterScreenView(),
+      home: SplashScreen(),
     );
   }
 }

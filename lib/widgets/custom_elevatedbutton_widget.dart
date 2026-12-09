@@ -13,11 +13,13 @@ class CustomElevatedbuttonWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return Container(
       width: double.infinity,
+      height: 50,
       child: ElevatedButton(
         onPressed: function,
         style: ElevatedButton.styleFrom(
           alignment: Alignment.center,
           backgroundColor: Color.fromRGBO(22, 163, 74, 100),
+          foregroundColor: Color.fromRGBO(248, 250, 252, 100),
         ),
         child: Text(buttonLabel),
       ),
