@@ -8,7 +8,7 @@ class DateField extends StatelessWidget {
   const DateField({
     super.key,
     required this.label,
-    this.date,
+    required this.date,
     required this.onTap,
   });
 
