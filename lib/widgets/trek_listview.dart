@@ -1,54 +1,83 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:trekmate/features/create_trek/create_trek_screen.dart';
 import 'package:trekmate/models/trek.dart';
+import 'package:trekmate/widgets/custom_elevatedbutton_widget.dart';
+import 'package:trekmate/widgets/h1_text.dart';
+import 'package:trekmate/widgets/h2_text.dart';
 
 class TrekListview extends StatelessWidget {
   const TrekListview({super.key, required this.trekLst});
-
   final List<Trek> trekLst;
+  static const _gap = SizedBox(
+    height: 20,
+  );
 
   @override
   Widget build(BuildContext context) {
     return Expanded(
       child: ListView.separated(
-        itemBuilder: (BuildContext context, int index) {
-          return ListTile(
-            leading: ClipRRect(
-              child: Image.asset(trekLst[index].imageUrl),
+        itemCount: trekLst.length,
+        separatorBuilder: (context, index) => const SizedBox(height: 10),
+        itemBuilder: (context, index) {
+          final trek = trekLst[index];
+
+          return Container(
+            margin: const EdgeInsets.all(15),
+            height: 200,
+            decoration: BoxDecoration(
+              color: const Color.fromRGBO(234, 234, 234, 1),
+              borderRadius: BorderRadius.circular(15),
             ),
-            title: Text(
-              trekLst[index].name,
-              style: TextStyle(fontSize: 16, fontWeight: .bold),
-            ),
-            subtitle: Column(
+            clipBehavior: Clip.antiAlias,
+            child: Row(
               children: [
-                Text(
-                  '''Location: ${trekLst[index].location} \n
-                Difficulty: ${trekLst[index].diff}  \n
-                Altitude: ${trekLst[index].altitude} 
-                ''',
-                  style: TextStyle(
-                    fontSize: 14,
+                // Image
+                SizedBox(
+                  width: 150,
+                  height: double.infinity,
+                  child: Image.asset(
+                    trek.imageUrl,
+                    fit: BoxFit.cover,
                   ),
                 ),
-                SizedBox(
-                  height: 2,
-                ),
-                ElevatedButton(
-                  onPressed: () {
-                    // navigation logic
-                  },
-                  child: Text("Create Plan"),
+
+                // Trek information
+                Expanded(
+                  child: Padding(
+                    padding: const EdgeInsets.all(12),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      // mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        H1Text(text: trek.name),
+                        _gap,
+                        H2Text(text: "Location: ${trek.location}"),
+                        H2Text(text: "Difficulty: ${trek.diff.name}"),
+                        H2Text(text: "Altitude: ${trek.altitude}"),
+                        _gap,
+                        CustomElevatedbuttonWidget(
+                          function: () {
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (context) => CreateTrekScreen(
+                                  trekDetails: trekLst[index],
+                                ),
+                              ),
+                            );
+                          },
+                          buttonLabel: ' Create Plan',
+                          buttonHeight: 25,
+                          buttonWidth: 150,
+                        ),
+                      ],
+                    ),
+                  ),
                 ),
               ],
             ),
           );
         },
-        separatorBuilder: (BuildContext context, int index) {
-          return SizedBox(
-            height: 10,
-          );
-        },
-        itemCount: trekLst.length,
       ),
     );
   }
