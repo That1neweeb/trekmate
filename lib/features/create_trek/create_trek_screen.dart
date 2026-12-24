@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:trekmate/features/create_trek/create_trek_viewmodel.dart';
 import 'package:trekmate/models/trek.dart';
+import 'package:trekmate/widgets/custom_elevatedbutton_widget.dart';
 import 'package:trekmate/widgets/datepicker_widget.dart';
 
 class CreateTrekScreen extends StatefulWidget {
@@ -16,7 +17,10 @@ class CreateTrekScreen extends StatefulWidget {
 }
 
 class _CreateTrekScreenState extends State<CreateTrekScreen> {
-  final _gap = SizedBox(height: 12);
+  final _gap = SizedBox(height: 4);
+  final _largeGap = SizedBox(
+    height: 16,
+  );
   final CreateTrekViewmodel createTrekViewmodel = CreateTrekViewmodel();
 
   // Date picker handling
@@ -57,7 +61,7 @@ class _CreateTrekScreenState extends State<CreateTrekScreen> {
               Image.asset(
                 //place image later through viewmodel
                 widget.trekDetails.imageUrl,
-                height: MediaQuery.of(context).size.height * 0.3,
+                height: MediaQuery.of(context).size.height * 0.25,
                 width: MediaQuery.of(context).size.width * 0.8,
                 fit: BoxFit.fill,
               ),
@@ -67,37 +71,42 @@ class _CreateTrekScreenState extends State<CreateTrekScreen> {
                 widget.trekDetails.name,
                 style: TextStyle(fontSize: 22),
               ),
-              _gap,
-              Column(
-                crossAxisAlignment: .start,
-                children: [
-                  Text(
-                    //Location here
-                    "Location: ${widget.trekDetails.location}",
-                    style: TextStyle(fontSize: 20),
-                  ),
-                  _gap,
-                  Text(
-                    //Difficulty
-                    "Difficulty: ${widget.trekDetails.diff.name}",
-                    style: TextStyle(fontSize: 20),
-                  ),
-                  _gap,
-                  Text(
-                    //Altitude here
-                    "Altittude: ${widget.trekDetails.altitude}",
-                    style: TextStyle(fontSize: 20),
-                  ),
-                ],
+              _largeGap,
+              Container(
+                height: 125,
+                width: MediaQuery.of(context).size.width * 0.8,
+                child: Column(
+                  crossAxisAlignment: .start,
+                  children: [
+                    Text(
+                      //Location here
+                      "Location: ${widget.trekDetails.location}",
+                      style: TextStyle(fontSize: 20),
+                    ),
+                    _gap,
+                    Text(
+                      //Difficulty
+                      "Difficulty: ${widget.trekDetails.diff.name}",
+                      style: TextStyle(fontSize: 20),
+                    ),
+                    _gap,
+                    Text(
+                      //Altitude here
+                      "Altittude: ${widget.trekDetails.altitude}",
+                      style: TextStyle(fontSize: 20),
+                    ),
+                  ],
+                ),
               ),
               _gap,
               Text(
                 "Select Date",
                 style: TextStyle(
                   fontSize: 18,
-                  fontWeight: FontWeight.bold,
+                  fontWeight: FontWeight.w600,
                 ),
               ),
+              _largeGap,
               Row(
                 mainAxisAlignment: .spaceAround,
                 children: [
@@ -116,6 +125,22 @@ class _CreateTrekScreenState extends State<CreateTrekScreen> {
                     ),
                   ),
                 ],
+              ),
+              _largeGap,
+              _largeGap,
+              CustomElevatedbuttonWidget(
+                function: () {},
+                buttonLabel: "Invite Friends",
+                buttonHeight: 40,
+                buttonWidth: 175,
+              ),
+              _largeGap,
+              CustomElevatedbuttonWidget(
+                function: () {},
+                buttonLabel: "Create trekking event",
+                buttonHeight: 40,
+                buttonWidth: 250,
+                color: Color.fromRGBO(15, 118, 110, 100),
               ),
             ],
           ),

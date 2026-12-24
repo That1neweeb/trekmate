@@ -23,17 +23,26 @@ class DateField extends StatelessWidget {
     return Column(
       crossAxisAlignment: .start,
       children: [
-        Text(label),
+        Text(
+          label,
+          style: TextStyle(fontSize: 16),
+        ),
         SizedBox(
           height: 4,
         ),
 
         SizedBox(
-          height: 40,
+          height: 35,
           width: 150,
           child: ElevatedButton(
             onPressed: onTap,
-            child: Text(formattedDate),
+            style: ElevatedButton.styleFrom(
+              backgroundColor: Color.fromRGBO(168, 182, 213, 100),
+            ),
+            child: Text(
+              formattedDate,
+              style: TextStyle(color: Colors.white),
+            ),
           ),
         ),
       ],
