@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:trekmate/features/auth/signin_screen_view.dart';
+import 'package:trekmate/app_shell.dart';
 
 class MyApp extends StatelessWidget {
   const new({super.key});
@@ -8,7 +8,10 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      home: SigninScreenView(),
+      initialRoute: '/',
+      routes: {
+        '/': (context) => AppShell(),
+      },
     );
   }
 }

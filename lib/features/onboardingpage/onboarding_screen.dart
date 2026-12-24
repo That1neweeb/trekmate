@@ -1,4 +1,5 @@
 import 'package:material_ui/material_ui.dart';
+import 'package:trekmate/features/auth/register_screen_view.dart';
 
 import 'onboarding_viewmodel.dart';
 
@@ -35,7 +36,10 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   void nextPage() {
     if (viewModel.isLastPage) {
       // Replace this with your sign-in navigation.
-      Navigator.pushReplacementNamed(context, '/signin');
+      Navigator.pushReplacement(
+        context,
+        MaterialPageRoute(builder: (context) => RegisterScreenView()),
+      );
     } else {
       pageController.nextPage(
         duration: const Duration(milliseconds: 300),

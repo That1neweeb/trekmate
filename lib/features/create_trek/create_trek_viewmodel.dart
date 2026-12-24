@@ -20,7 +20,7 @@ class CreateTrekViewmodel extends ChangeNotifier {
 
   void setEndDate(DateTime date) {
     // Reset end date if it is before the start date
-    if (_startDate != null && _startDate!.isAfter(date)) {
+    if (_startDate != null && _startDate!.isBefore(date)) {
       _endDate = null;
       return;
     }

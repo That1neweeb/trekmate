@@ -30,7 +30,7 @@ class DateField extends StatelessWidget {
 
         SizedBox(
           height: 40,
-          width: double.infinity,
+          width: 150,
           child: ElevatedButton(
             onPressed: onTap,
             child: Text(formattedDate),
