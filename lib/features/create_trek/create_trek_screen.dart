@@ -1,11 +1,15 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:trekmate/features/create_trek/create_trek_viewmodel.dart';
+import 'package:trekmate/models/trek.dart';
 import 'package:trekmate/widgets/datepicker_widget.dart';
 
 class CreateTrekScreen extends StatefulWidget {
   const CreateTrekScreen({
     super.key,
+    required this.trekDetails,
   });
+
+  final Trek trekDetails;
 
   @override
   State<CreateTrekScreen> createState() => _CreateTrekScreenState();
@@ -20,7 +24,7 @@ class _CreateTrekScreenState extends State<CreateTrekScreen> {
     final picked = await showDatePicker(
       context: context,
       firstDate: isStart
-          ? createTrekViewmodel.startDate ?? DateTime.now()
+          ? DateTime.now()
           : createTrekViewmodel.startDate ??
                 createTrekViewmodel.endDate ??
                 DateTime.now(),
@@ -34,73 +38,88 @@ class _CreateTrekScreenState extends State<CreateTrekScreen> {
         createTrekViewmodel.setEndDate(picked);
       }
     }
+
+    setState(() {});
   }
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body: Column(
-        crossAxisAlignment: .center,
-        children: [
-          Image.asset(
-            //place image later through viewmodel
-            "",
-            height: MediaQuery.of(context).size.height * 0.4,
-            width: MediaQuery.of(context).size.width * 0.8,
-          ),
-          _gap,
-          Text(
-            //Load the name of the trek spot
-            "Placeholder",
-            style: TextStyle(fontSize: 22),
-          ),
-          _gap,
-          Column(
-            crossAxisAlignment: .start,
+      appBar: AppBar(),
+      body: SingleChildScrollView(
+        child: Padding(
+          padding: const EdgeInsets.all(25.0),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            crossAxisAlignment: CrossAxisAlignment.center,
             children: [
-              Text(
-                //Location here
-                "Location: Placeholder",
-                style: TextStyle(fontSize: 22),
+              _gap,
+              Image.asset(
+                //place image later through viewmodel
+                widget.trekDetails.imageUrl,
+                height: MediaQuery.of(context).size.height * 0.3,
+                width: MediaQuery.of(context).size.width * 0.8,
+                fit: BoxFit.fill,
               ),
               _gap,
               Text(
-                //Difficulty
-                "Difficulty: Placeholder",
+                //Load the name of the trek spot
+                widget.trekDetails.name,
                 style: TextStyle(fontSize: 22),
               ),
               _gap,
+              Column(
+                crossAxisAlignment: .start,
+                children: [
+                  Text(
+                    //Location here
+                    "Location: ${widget.trekDetails.location}",
+                    style: TextStyle(fontSize: 20),
+                  ),
+                  _gap,
+                  Text(
+                    //Difficulty
+                    "Difficulty: ${widget.trekDetails.diff.name}",
+                    style: TextStyle(fontSize: 20),
+                  ),
+                  _gap,
+                  Text(
+                    //Altitude here
+                    "Altittude: ${widget.trekDetails.altitude}",
+                    style: TextStyle(fontSize: 20),
+                  ),
+                ],
+              ),
+              _gap,
               Text(
-                //Altitude here
-                "Altittude: Placeholder",
-                style: TextStyle(fontSize: 22),
+                "Select Date",
+                style: TextStyle(
+                  fontSize: 18,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+              Row(
+                mainAxisAlignment: .spaceAround,
+                children: [
+                  Expanded(
+                    child: DateField(
+                      label: 'From',
+                      date: createTrekViewmodel.startDate,
+                      onTap: () => selectDate(isStart: true),
+                    ),
+                  ),
+                  Expanded(
+                    child: DateField(
+                      label: "To",
+                      date: createTrekViewmodel.endDate,
+                      onTap: () => selectDate(isStart: false),
+                    ),
+                  ),
+                ],
               ),
             ],
           ),
-          _gap,
-          Text(
-            "Select Date",
-            style: TextStyle(
-              fontSize: 22,
-              fontWeight: FontWeight.bold,
-            ),
-          ),
-          Row(
-            mainAxisAlignment: .spaceAround,
-            children: [
-              DateField(
-                label: 'From',
-                date: createTrekViewmodel.startDate,
-                onTap: () => selectDate(isStart: true),
-              ),
-              DateField(
-                label: "To",
-                date: createTrekViewmodel.endDate,
-                onTap: () => selectDate(isStart: false),
-              ),
-            ],
-          ),
-        ],
+        ),
       ),
     );
   }

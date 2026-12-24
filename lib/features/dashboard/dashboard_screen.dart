@@ -9,7 +9,15 @@ class Dashboard extends StatefulWidget {
 }
 
 class _DashboardState extends State<Dashboard> {
-  final List<Trek> trekLst = [];
+  final List<Trek> trekLst = [
+    Trek(
+      name: 'Test data',
+      location: 'Test',
+      diff: Difficulty.easy,
+      altitude: '1000',
+      imageUrl: 'assests/images/image.png',
+    ),
+  ];
   @override
   Widget build(BuildContext context) {
     return Scaffold(
